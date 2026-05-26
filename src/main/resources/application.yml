@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: add-single-agent
+  main:
+    web-application-type: none
+  ai:
+    model:
+      chat: dashscope
+    dashscope:
+      api-key: ${AI_DASHSCOPE_API_KEY}
+      chat:
+        options:
+          model: ${AI_MODEL:qwen3-max}
+          temperature: 0.2
+          max-tokens: 6000
+          enable-search: false
+          enable-thinking: false
+
+add:
+  auto-run: true
+  output-dir: outputs
+  log-file: logs/conversation_log.jsonl

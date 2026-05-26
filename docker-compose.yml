@@ -1,0 +1,30 @@
+x-add-agent-common: &add-agent-common
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: add-single-agent-dev:local
+  working_dir: /workspace
+  volumes:
+    - .:/workspace
+    - maven-cache:/root/.m2
+  environment:
+    AI_DASHSCOPE_API_KEY: ${AI_DASHSCOPE_API_KEY:-}
+    AI_MODEL: ${AI_MODEL:-qwen3-max}
+
+services:
+  dev:
+    <<: *add-agent-common
+    command: bash
+    stdin_open: true
+    tty: true
+
+  agent:
+    <<: *add-agent-common
+    command: mvn spring-boot:run
+
+  test:
+    <<: *add-agent-common
+    command: mvn test
+
+volumes:
+  maven-cache:

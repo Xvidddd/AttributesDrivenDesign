@@ -1,0 +1,9 @@
+.env
+2026SoftArch-assignment2.pdf
+target/
+outputs/
+submission/
+.DS_Store
+*.iml
+.idea/
+.vscode/
